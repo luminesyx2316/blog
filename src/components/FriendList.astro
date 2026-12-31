@@ -1,7 +1,16 @@
 ---
 import { getCollection } from 'astro:content'
 
-const friends = await getCollection('friends')
+interface Friend {
+  data: {
+    title: string
+    description: string
+    link: string
+    avatar: string
+  }
+}
+
+const friends = (await getCollection('friends')) as Friend[]
 ---
 
 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-8">

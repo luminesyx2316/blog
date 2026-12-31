@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# generated pagefind index
+public/pagefind/
+
 # generated types
 .astro/
 

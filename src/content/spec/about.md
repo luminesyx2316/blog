@@ -1,30 +1,34 @@
 ---
-title: 自述
-description: 这是一份站长的自述报告，请查收。
+title: '关于'
+description: 'A bit about me and this blog.'
 comments: false
 ---
 
-## 关于 Gyoza
+## 现状
 
-Gyoza 是一个使用 Astro 和 React 开发的博客主题。Gyoza 借鉴了 [Shiro](https://github.com/innei/Shiro) 和一些网站的设计。
+准高一学生，轻dev，人，学籍杭州。退役 `OI` 选手，whker。
 
-Gyoza 的核心理念是简洁，快速，可爱。
+## IDs
 
-- 在 [Markdown 示例](/posts/markdown) 中展示了 Markdown 的渲染样式
-- 可以前往 [Gyoza 使用指南](/posts/guide) 了解 Gyoza 的使用方法
+大部分网站以及社交平台的ID是 `Walter_Fang`，所有游戏平台的ID均为 `Afang` 或 `AfangQAQ`，找不到就是没有。
 
-Gyoza 是开源的，如果你对这个项目感兴趣，欢迎前往 Gyoza 的 [Github 仓库](https://github.com/lxchapu/astro-gyoza) 来提 Issue 或者 PR。
+## 性别
 
-## 关于作者
+男。
+Prefers to be called he/him.
 
-我是 lxchapu，是一名前端开发者，喜欢各种有趣的东西。欢迎访问我的个人网站 [www.lxchapu.com](https://www.lxchapu.com)，了解关于我更多的信息。
+## 性格
 
-## 致谢
+16p 测试结果是 ISFJ-T，不过这个只是图一乐的。线下人格比较多，网上还是很好说话的。比较懒的一个人，不是很自律。
 
-感谢以下项目：
+## 兴趣
 
-- [Astro](https://astro.build/)
-- [React](https://reactjs.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [Jotai](https://jotai.org/)
+混很多圈子吧，懒得列举了。会打点游戏写点代码，还会装点系统之类的。
+
+`OI` 学了 $5$ 年，但是很菜。J1S2水平。
+
+长期苟混在 `Github`，是 `Lingmo OS` 开发团队的 `Wiki` 维护，另外自己还有一些 still WIP 的项目，欢迎来踩/star。
+
+## 如何与我交往
+
+欢迎扩列，联系方式上面有。如要挂友链请前往[主页](https://walterfang.site/links.html)。

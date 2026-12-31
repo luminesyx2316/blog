@@ -1,14 +1,17 @@
 import { motion } from 'framer-motion'
 import { useCurrentModal, useModal } from '@/components/ui/modal'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useDebounceValue } from '@/hooks/useDebounceValue'
 
 let pagefind: any = null
+const importModule = new Function('url', 'return import(url)') as (
+  url: string,
+) => Promise<any>
 async function loadPagefind() {
-  if (import.meta.env.PROD && !pagefind) {
-    const url = '/pagefind/pagefind.js'
-    pagefind = await import(/* @vite-ignore */ url)
+  if (!pagefind) {
+    pagefind = await importModule('/pagefind/pagefind.js')
   }
+  return pagefind
 }
 
 export function SearchButton() {
@@ -38,23 +41,42 @@ function SearchPanel() {
   const [keyword, setKeyword] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [results, setResults] = useState<any[]>([])
+  const [error, setError] = useState<string | null>(null)
+  const requestIdRef = useRef(0)
   const debouncedKeyword = useDebounceValue(keyword, 350)
 
   const { dismiss } = useCurrentModal()
 
   async function search(value: string) {
-    if (!value) {
+    const requestId = ++requestIdRef.current
+
+    if (!value.trim()) {
       setResults([])
+      setIsLoading(false)
+      setError(null)
       return
     }
+
     setIsLoading(true)
-    await loadPagefind()
-    if (pagefind) {
-      const res = await pagefind.search(value)
+    setError(null)
+
+    try {
+      const pf = await loadPagefind()
+      const res = await pf.search(value)
       const nextResults = await Promise.all(res.results.map((r: any) => r.data()))
-      setResults(nextResults)
+      if (requestId === requestIdRef.current) {
+        setResults(nextResults)
+      }
+    } catch {
+      if (requestId === requestIdRef.current) {
+        setResults([])
+        setError('搜索索引尚未生成，请先运行 pnpm build 后再试。')
+      }
+    } finally {
+      if (requestId === requestIdRef.current) {
+        setIsLoading(false)
+      }
     }
-    setIsLoading(false)
   }
 
   useEffect(() => {
@@ -62,7 +84,7 @@ function SearchPanel() {
   }, [debouncedKeyword])
 
   let resultList = null
-  if (import.meta.env.DEV) {
+  if (error) {
     resultList = (
       <div className="h-full flex items-center justify-center">
         <div className="flex gap-2">
@@ -74,7 +96,7 @@ function SearchPanel() {
           </svg>
           <div>
             <div className="font-semibold mb-1">抱歉</div>
-            <div className="text-sm">该功能基于 pagefind，请在构建后再次尝试。</div>
+            <div className="text-sm">{error}</div>
           </div>
         </div>
       </div>
@@ -95,7 +117,7 @@ function SearchPanel() {
         </svg>
       </div>
     )
-  } else if (keyword.length === 0) {
+  } else if (keyword.trim().length === 0) {
     resultList = (
       <div className="h-full flex items-center justify-center">
         <svg xmlns="http://www.w3.org/2000/svg" width="2em" viewBox="0 0 24 24">
@@ -155,6 +177,7 @@ function SearchPanel() {
         maxLength={64}
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
+        autoFocus
       />
       <div className="px-4 py-3 overflow-y-auto grow">{resultList}</div>
       <div className="px-3 py-2 flex justify-end">

@@ -1,6 +1,7 @@
 import { BluredBackground } from './BluredBackground'
 import { HeaderContent } from './HeaderContent'
 import { SearchButton } from './SearchButton'
+import { AccentColorButton } from './AccentColorButton'
 import { AnimatedLogo } from './AnimatedLogo'
 import { HeaderMeta } from './HeaderMeta'
 import { HeaderDrawer } from './HeaderDrawer'
@@ -12,7 +13,7 @@ export function Header() {
   return (
     <header className="fixed top-0 inset-x-0 h-[64px] z-10 overflow-hidden">
       <BluredBackground />
-      <div className="max-w-[1100px] h-full md:px-4 mx-auto grid grid-cols-[64px_auto_64px]">
+      <div className="max-w-[1100px] h-full md:px-4 mx-auto grid grid-cols-[80px_auto_80px]">
         <div className="flex items-center justify-center">
           {isMobile ? <HeaderDrawer /> : <AnimatedLogo />}
         </div>
@@ -20,7 +21,8 @@ export function Header() {
           {isMobile ? <AnimatedLogo /> : <HeaderContent />}
           <HeaderMeta />
         </div>
-        <div className="flex items-center justify-center">
+        <div className="flex items-center justify-center gap-2">
+          <AccentColorButton />
           <SearchButton />
         </div>
       </div>
